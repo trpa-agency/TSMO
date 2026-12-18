@@ -109,7 +109,7 @@
     ol.objectives li{counter-increment:obj;position:relative;padding:0 0 1.1rem 3.1rem;font-size:1.04rem;}
     ol.objectives li::before{content:counter(obj);position:absolute;left:0;top:-.1rem;width:2.1rem;height:2.1rem;border-radius:50%;border:2px solid var(--ct-blue-text);color:var(--ct-blue-text);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.95rem;}
     /* Schedule */
-    ol.timeline{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:2.4rem;position:relative;}
+    ol.timeline{list-style:none;display:grid;grid-template-columns:repeat(var(--phases,5),minmax(0,1fr));gap:0;margin-top:2.4rem;position:relative;}
     ol.timeline li{position:relative;padding:1.9rem 1.2rem 0 0;}
     ol.timeline li::before{content:"";position:absolute;top:.55rem;left:0;right:0;height:4px;background:var(--ct-mist);}
     ol.timeline li::after{content:"";position:absolute;top:0;left:0;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--ct-mist);}
@@ -227,6 +227,22 @@
     .logos > img{height:68px;}
     ol.timeline li.done .when{color:#4F6927;} /* darker green for 4.5:1 on the gray background */
     .photo-credit{position:absolute;right:.7rem;bottom:.6rem;z-index:1;font-size:.72rem;line-height:1.4;color:#fff;background:rgba(3,50,61,.75);padding:.15rem .55rem;border-radius:4px;}
+    .source{margin-top:.6rem;font-size:.88rem;color:var(--body-text);}
+    .parts-title{margin-top:2rem;font-size:1.15rem;}
+    /* Three cards joined by plus signs: side by side on wide screens, stacked on narrow ones */
+    .parts{--gap:4rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:.9rem;}
+    .parts article{position:relative;background:rgba(var(--t),.08);border:2px solid var(--c);border-radius:10px;padding:1.3rem 1.4rem 1.1rem;}
+    .parts article + article::before{content:"";position:absolute;top:50%;left:calc(var(--gap) / -2 - 2px);width:38px;height:38px;transform:translate(-50%,-50%);
+      background:linear-gradient(var(--ct-teal),var(--ct-teal)) center/30px 6px no-repeat,linear-gradient(var(--ct-teal),var(--ct-teal)) center/6px 30px no-repeat;}
+    .parts svg{float:left;width:42px;height:42px;padding:9px;margin-right:.8rem;border-radius:50%;background:var(--c);fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+    .parts h3{min-height:42px;display:flex;align-items:center;font-size:1.15rem;line-height:1.25;}
+    .parts ul{list-style:none;clear:both;margin-top:.7rem;}
+    .parts li{padding:.45rem 0;line-height:1.4;border-top:1px solid rgba(var(--t),.35);}
+    @media (max-width:1000px){
+      .parts{grid-template-columns:minmax(0,1fr);}
+      .parts article + article::before{left:50%;top:calc(var(--gap) / -2 - 2px);}
+    }
+    .more{margin-top:1.4rem;font-weight:600;}
     .objective-photo{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:3/2;background:var(--ct-mist);}
     .objective-photo img{width:100%;height:100%;object-fit:cover;}
     .timeline .more-text{display:block;font-size:.92rem;color:var(--body-text);margin-top:.35rem;}
@@ -239,6 +255,7 @@
     .doc p{font-size:.95rem;color:var(--body-text);}
     .doc .chip{font-size:.7rem;font-weight:700;padding:.18rem .6rem;border-radius:999px;white-space:nowrap;background:#E3EAED;color:#4A5C63;}
     .doc .open{margin-top:.8rem;font-size:.9rem;font-weight:700;color:var(--ct-blue-text);}
+    .doc .expected{margin-top:.8rem;font-size:.9rem;font-weight:700;color:var(--body-text);}
     .doc.soon{background:transparent;border-style:dashed;border-color:#B5C3C9;border-left:5px solid #B5C3C9;}
     .team{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
     .team p{font-size:1.04rem;}
@@ -262,6 +279,8 @@
     details.pages{display:none;}
     @media (max-width:1200px){ details.pages{display:inline-block;margin-left:auto;} }
     @media (max-width:560px){ details.pages{position:static;} details.pages .menu{top:calc(100% - 6px);right:1rem;} }
+    /* Documents read down the left column, then the right */
+    @media (min-width:861px){ .docs{grid-auto-flow:column;grid-template-rows:repeat(var(--rows,2),auto);} }
     @media (max-width:860px){ .docs,.team{grid-template-columns:minmax(0,1fr);} .team{gap:2rem;} }
   </style>
 </head>
@@ -272,8 +291,8 @@
     <div class="bar">
       <a class="logo program" href="#top"><img src="assets/img/connecting-tahoe-logo.png" alt="Connecting Tahoe" /></a>
       <a class="brand" href="#top"><span class="agency">Connecting Tahoe</span><span class="name">TSMO Plan</span></a>
-      <nav class="sections" aria-label="Sections"><a href="#overview">Overview</a><a href="#documents">Documents</a><a href="#goals">Goals</a><a href="#schedule">Schedule</a><a href="#involved">Get involved</a></nav>
-      <details class="pages" id="pages"><summary>Menu</summary><nav class="menu" aria-label="Sections menu"><div class="g"><a href="#overview">Overview</a><a href="#documents">Documents</a><a href="#goals">Goals</a><a href="#schedule">Schedule</a><a href="#involved">Get involved</a></div></nav></details>
+      <nav class="sections" aria-label="Sections"><a href="#overview">Overview</a><a href="#what-is-tsmo">What is TSMO?</a><a href="#documents">Documents</a><a href="#goals">Goals</a><a href="#schedule">Schedule</a><a href="#involved">Get involved</a></nav>
+      <details class="pages" id="pages"><summary>Menu</summary><nav class="menu" aria-label="Sections menu"><div class="g"><a href="#overview">Overview</a><a href="#what-is-tsmo">What is TSMO?</a><a href="#documents">Documents</a><a href="#goals">Goals</a><a href="#schedule">Schedule</a><a href="#involved">Get involved</a></div></nav></details>
       <a class="logo agency-logo" data-link="trpa" target="_blank" rel="noopener"><img src="assets/img/trpa-logo.png" alt="Tahoe Regional Planning Agency" /></a>
     </div>
   </header>
@@ -298,8 +317,7 @@
     <section class="split" id="overview">
       <div class="split-text">
         <h2 class="kicker">Project overview</h2>
-        <p>Transportation Systems Management and Operations (TSMO) means actively managing the roads, transit, and technology already in place so they work better.</p>
-        <p>The Connecting Tahoe TSMO Plan is a regional planning effort to guide transportation agencies in working together to reduce delays and improve the predictability and safety of travel in the Tahoe Basin during everyday conditions and emergency situations.</p>
+        <p>The Connecting Tahoe: Transportation Systems Management and Operations (TSMO) Plan is a regional planning effort to guide transportation agencies in working together to reduce delays and improve the predictability and safety of travel in the Tahoe Basin during everyday conditions and emergency situations.</p>
         <p>Led by the Tahoe Regional Planning Agency (TRPA) in coordination with Tahoe's network of transportation management and operations entities, the TSMO Plan will improve how the Lake Tahoe transportation system functions through improved coordination, real-time information, and innovative technology. The result will be a safer, more reliable, and more efficient basin-wide transportation system for residents, workers, and visitors.</p>
       </div>
       <figure class="split-media"><img data-img="overview" alt="" loading="lazy" /></figure>
@@ -314,7 +332,22 @@
       </div>
     </section>
 
-    <section class="band" id="documents">
+    <section class="band" id="what-is-tsmo">
+      <div class="wrap">
+        <h2>What is TSMO?</h2>
+        <p class="intro">TSMO is a set of strategies that focus on operational improvements that can maintain and even restore the performance of the existing transportation system before extra capacity is needed. The goal here is to get the most performance out of the transportation facilities we already have. TSMO looks at performance from a systems perspective, not just one strategy, project, or corridor.</p>
+        <p class="source">Source: <a data-link="nocoeTsmo" target="_blank" rel="noopener">National Operations Center of Excellence</a></p>
+        <h3 class="parts-title">TSMO brings together:</h3>
+        <div class="parts">
+          <article style="--c:var(--ct-green-text);--t:93,123,47"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19.5c0-3.5 2.4-5.8 5.5-5.8s5.5 2.3 5.5 5.8"/><path d="M15 14.2c3.6-.6 6.5 1.6 6.5 5.3"/></svg><h3>Partnerships</h3><ul role="list"><li>Cross-agency coordination</li><li>Agreements</li><li>Staff development and training</li><li>Clear roles and responsibilities</li></ul></article>
+          <article style="--c:var(--ct-blue-text);--t:34,115,163"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14-4.500"/><path d="M18.500 2.500v4.500H14"/><path d="M20 13a8 8 0 0 1-14 4.500"/><path d="M5.500 21.500V17H10"/></svg><h3>Processes</h3><ul role="list"><li>Communication protocols</li><li>Performance management</li><li>Data collection and analysis</li><li>Asset management</li></ul></article>
+          <article style="--c:var(--ct-sage);--t:84,116,106"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2.500" width="8" height="19" rx="2"/><circle cx="12" cy="7" r="1.600"/><circle cx="12" cy="12" r="1.600"/><circle cx="12" cy="17" r="1.600"/></svg><h3>Tools and technology</h3><ul role="list"><li>Parking management</li><li>Work zone management</li><li>Intelligent transportation systems</li><li>Traveler information</li></ul></article>
+        </div>
+        <p class="more"><a data-link="fhwaTsmo" target="_blank" rel="noopener">Learn more about TSMO from the Federal Highway Administration</a></p>
+      </div>
+    </section>
+
+    <section class="band tint" id="documents">
       <div class="wrap">
         <h2>Plan documents</h2>
         <p class="intro">The Transportation Systems Management and Operations Plan will include:</p>
@@ -326,7 +359,7 @@
 
     <!-- TSMO strategies: add a section here when the Framework is complete (expected Jan. 2027). -->
 
-    <section class="band tint" id="goals">
+    <section class="band" id="goals">
       <div class="wrap">
         <h2>Goals</h2>
         <p class="intro">The project goals align with the goals of TRPA's <a data-link="rtp" target="_blank" rel="noopener">Connections 2050 Regional Transportation Plan</a>.</p>
@@ -342,7 +375,7 @@
       </div>
     </section>
 
-    <section class="band" id="objectives" data-nav="goals">
+    <section class="band tint" id="objectives" data-nav="goals">
       <div class="wrap obj-grid">
         <div>
           <h2>Key objectives</h2>
@@ -358,7 +391,7 @@
       </div>
     </section>
 
-    <section class="band tint" id="schedule">
+    <section class="band" id="schedule">
       <div class="wrap">
         <h2>Schedule</h2>
         <ol class="timeline" id="timeline" role="list"></ol>
@@ -425,13 +458,17 @@
       if (!d.url) head.append(el("span", "chip", d.status));
       card.append(head, el("p", "", d.text));
       if (d.url) { card.href = d.url; card.target = "_blank"; card.rel = "noopener"; card.append(el("span", "open", "Open the document")); }
+      else if (d.expected) card.append(el("span", "expected", "Expected " + d.expected));
       document.getElementById("docs").append(card);
     });
+
+    document.getElementById("docs").style.setProperty("--rows", Math.ceil(CFG.documents.length / 2));
 
     // Schedule: mark finished phases and the current one from today's date
     (function(){
       const now = new Date(), ym = now.getFullYear() * 12 + now.getMonth();
       const toYm = s => { const [y, m] = s.split("-").map(Number); return y * 12 + (m - 1); };
+      document.getElementById("timeline").style.setProperty("--phases", CFG.schedule.length);
       CFG.schedule.forEach(p => {
         const li = el("li");
         li.append(el("span", "when", p.when), el("span", "what", p.title));

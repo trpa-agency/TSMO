@@ -3,6 +3,8 @@
 window.SITE_CONFIG = {
   links: {
     rtp: "https://www.trpa.gov/rtp2050",
+    fhwaTsmo: "https://ops.fhwa.dot.gov/tsmo",
+    nocoeTsmo: "https://transportationops.org/business-cases/what-transportation-systems-management-and-operations",
     enews: "https://trpa.us16.list-manage.com/subscribe?u=b26c7f3adb1089139f279e52b&id=fac4f2dcd8",
     trpa: "https://www.trpa.gov",
     trpaContact: "https://www.trpa.gov/contact/"
@@ -11,7 +13,7 @@ window.SITE_CONFIG = {
   /* Plan documents, in page order.
      To publish one, set url to the PDF link (or a repo path such as "assets/docs/memo.pdf").
      PDFs must be accessible (tagged, with alt text and headings) before you link them.
-     A card with an empty url shows its status and is not clickable. */
+     A card with an empty url shows its status and expected date, and is not clickable. */
   documents: [
     {
       title: "Existing Conditions Memo",
@@ -21,7 +23,7 @@ window.SITE_CONFIG = {
     },
     {
       title: "Needs Assessment",
-      text: "Identifies what the region needs to manage its transportation system more consistently, from reliable traveler information to clear ownership, staffing, and maintenance. Based on stakeholder interviews and a review of regional plans.",
+      text: "Identifies what the region needs to manage its transportation system more consistently, from reliable traveler information to clear ownership, staffing, and maintenance. Based on stakeholder interviews, a stakeholder workshop, and a review of regional plans.",
       url: "https://www.trpa.gov/wp-content/uploads/2026-10-13-Final-Tahoe-TSMO-Plan-Needs-Assessment.pdf",
       status: "Coming soon"
     },
@@ -29,13 +31,15 @@ window.SITE_CONFIG = {
       title: "Regional TSMO Framework",
       text: "Strategies for improving coordination, operations, and data sharing.",
       url: "",
-      status: "In development"
+      status: "In development",
+      expected: "January 2027"
     },
     {
       title: "Implementation Plan",
       text: "Priority actions, feasibility assessments, and a roadmap for implementation.",
       url: "",
-      status: "In development"
+      status: "In development",
+      expected: "April 2027"
     }
   ],
 
@@ -47,8 +51,11 @@ window.SITE_CONFIG = {
     { when: "Summer to fall 2026", from: "2026-07", to: "2026-09",
       title: "Needs assessment",
       text: "Identification of key strengths, gaps, and opportunities for improvement." },
-    { when: "Fall 2026 to spring 2027", from: "2026-10", to: "2027-05",
-      title: "Development of strategies and implementation plan",
+    { when: "Fall 2026 to winter 2027", from: "2026-10", to: "2027-01",
+      title: "Development of strategies",
+      text: "Strategies for improving coordination, operations, and data sharing." },
+    { when: "Winter to spring 2027", from: "2027-02", to: "2027-05",
+      title: "Implementation plan",
       text: "Priority actions, projects, feasibility assessments, and a roadmap for implementation." },
     { when: "Summer 2027", from: "2027-06", to: "2027-08",
       title: "Final plan completed", text: "" }
