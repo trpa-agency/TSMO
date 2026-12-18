@@ -55,7 +55,7 @@
 
     /* Hero: the story map cover, full bleed */
     .hero{position:relative;min-height:calc(100vh - var(--bar-h));min-height:calc(100svh - var(--bar-h));display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--ct-teal-deep);}
-    .hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;}
+    .hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:85% 100%;}
     .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,50,61,.2) 0%,rgba(3,50,61,.12) 28%,rgba(3,50,61,.6) 55%,rgba(3,50,61,.9) 100%);}
     .hero-text{text-shadow:0 1px 12px rgba(3,50,61,.35);}
     .hero-text{position:relative;z-index:1;max-width:var(--wrap);width:100%;margin:0 auto;padding:0 1.75rem 4.5rem;}
@@ -204,8 +204,24 @@
     ul.goals.named .top img{width:84px;height:84px;flex-shrink:0;}
     ul.goals.named h3{color:var(--ct-teal);font-size:1.25rem;}
     .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;}
-    /* Keeps hero text readable over any photo, including bright snow */
+    /* Hero overlay, tuned to the travel-time sign photo. Recheck text contrast if the photo changes.
+       Narrow screens: photo on top, text on solid color below. Wide screens: photo on the right, faded in from the left. */
     .hero-text::before{content:"";position:absolute;z-index:-1;left:50%;top:-5rem;bottom:0;width:100vw;transform:translateX(-50%);background:linear-gradient(180deg,rgba(3,50,61,0) 0,rgba(3,50,61,.8) 5rem,rgba(3,50,61,.92) 100%);}
+    .hero::after{background:linear-gradient(180deg,rgba(3,50,61,0) 45%,rgba(3,50,61,.6) 100%);}
+    @media (max-width:900px){ .hero > img{height:66%;object-position:92% 50%;} }
+    @media (max-width:560px){
+      .hero{min-height:max(calc(100svh - var(--bar-h)),44rem);}
+      .hero > img{height:54%;object-position:96% 60%;}
+      .hero::after{display:none;}
+    }
+    @media (max-width:400px){ .scroll-cue{display:none;} }
+    @media (min-width:901px){
+      .hero > img{left:26%;width:74%;object-position:72% 100%;}
+      .hero::after{background:linear-gradient(90deg,#03323D 26%,rgba(3,50,61,.72) 42%,rgba(3,50,61,.3) 62%,rgba(3,50,61,0) 78%);}
+      .hero-text::before{display:none;}
+      .hero h1,.hero .sub,.hero .lede{position:relative;width:fit-content;}
+      .hero h1::before,.hero .sub::before,.hero .lede::before{content:"";position:absolute;z-index:-1;inset:-.5rem -2rem;background:rgba(3,50,61,.72);filter:blur(16px);}
+    }
     .logos{display:flex;justify-content:center;align-items:center;gap:1rem 2.5rem;flex-wrap:wrap;background:#fff;border-top:1px solid var(--gray-border);padding:1.2rem 1.75rem;}
     .logos img{height:46px;width:auto;}
     .logos > img{height:68px;}

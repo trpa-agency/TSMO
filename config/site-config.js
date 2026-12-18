@@ -16,7 +16,7 @@ window.SITE_CONFIG = {
     {
       title: "Existing Conditions Memo",
       text: "An overview of current transportation infrastructure, systems, and operations.",
-      url: "",
+      url: "https://www.trpa.gov/wp-content/uploads/TSMO_Existing_Conditions_Memo_Final.pdf",
       status: "Coming soon"
     },
     {
@@ -61,15 +61,13 @@ window.SITE_CONFIG = {
     email: "rshaw@trpa.gov"
   },
 
-  /* hero loads from the StoryMap. Save a copy in assets/img and change src
-     before the StoryMap is deleted, or the photo will disappear.
-     Every photo needs alt text that describes what it shows.
+  /* Every photo needs alt text that describes what it shows.
      credit shows as "Photo: ..." in the corner of the image. Leave it empty to hide it. */
   images: {
     hero: {
-      src: "https://www.arcgis.com/sharing/rest/content/items/06d88fb43d924d4da3e20f28daed8d2d/resources/e8f8ed17-2975-4562-9039-b583f365084e.jpeg?w=2000",
-      alt: "Aerial view of traffic on a multilane road beside Lake Tahoe with snow on the ground",
-      credit: ""
+      src: "assets/img/hero-travel-time-sign.jpg",
+      alt: "Winter traffic and signals on a tree-lined highway with snowy mountains beyond, and an electronic sign showing minutes to Meyers and Placerville",
+      credit: "Novus Select, 2019"
     },
     why: {
       src: "assets/img/why-meyers-congestion.jpg",

@@ -17,10 +17,6 @@ Project website for the Connecting Tahoe: Transportation Systems Management and 
 - **Add a photo credit:** fill in `credit` for that image in `config/site-config.js`.
 - **Replace a photo:** save the file in `assets/img/`, then update `src` and `alt` in `config/site-config.js`.
 
-## Before the StoryMap is retired
-
-The `hero` photo loads from the StoryMap item. Save a local copy and update its `src` value first.
-
 ## Style
 
 Layout and type match the PROTECT site, with a white header so the Connecting Tahoe logo stays readable. Colors are the Connecting Tahoe palette from the TRPA design system. Headings and body text use Open Sans.
