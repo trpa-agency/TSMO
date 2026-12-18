@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connecting Tahoe: Transportation Systems Management and Operations Plan | TRPA</title>
+  <meta name="description" content="The Tahoe Transportation Systems Management and Operations (TSMO) Plan will help transportation agencies work together to reduce delays, improve safety, and make travel more predictable in the Lake Tahoe Basin." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Connecting Tahoe: Transportation Systems Management and Operations Plan" />
+  <meta property="og:description" content="A transportation system for every day and every season." />
+  <meta property="og:image" content="https://trpa-agency.github.io/TSMO/assets/img/overview-corridor-aerial.jpg" />
+  <meta property="og:image:alt" content="Aerial view of a highway running through a lakeside Tahoe town" />
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
+
+  <!-- TSMO Plan home page, rebuilt from the TSMO StoryMap (Dec. 2026).
+       Layout and type match trpa-agency.github.io/PROTECT. Colors are the Connecting Tahoe palette.
+       Links, documents, dates, images, and the contact are in config/site-config.js. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="config/site-config.js"></script>
+
+  <style>
+    :root {
+      /* Connecting Tahoe palette (trpa-design-system). Layout and type follow the PROTECT site. */
+      --ct-blue:#2B94D1; --ct-blue-text:#2273A3; --ct-teal:#044554; --ct-teal-deep:#03323D;
+      --ct-red:#BA5B53; --ct-red-text:#A7524B; --ct-sage:#54746A; --ct-green:#98CA4D; --ct-green-text:#5D7B2F;
+      --ct-gold:#E4CB3F; --ct-blue-light:#E6F2F9; --ct-mist:#BFDDEE;
+      --body-text:#2B5561; --gray-text:#5A6C73; --gray-border:#DCE3E6;
+      --page-bg:#F3F7F8; --white:#fff; --bar-h:76px; --wrap:1180px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;scroll-padding-top:var(--bar-h);}
+    html,body{font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ct-teal);background:var(--white);line-height:1.6;}
+    img{display:block;max-width:100%;}
+    a{color:var(--ct-blue-text);}
+    .skip{position:absolute;left:-999px;top:.5rem;background:#fff;color:var(--ct-teal);padding:.5rem .8rem;border-radius:6px;z-index:2000;}
+    .skip:focus{left:.5rem;}
+    .wrap{max-width:var(--wrap);margin:0 auto;padding:0 1.75rem;}
+
+    /* Top bar: one sticky navy band, same logo-on-navy treatment as the rest of the site */
+    header.topbar{position:sticky;top:0;z-index:1000;background:var(--ct-teal);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.08);}
+    .bar{max-width:var(--wrap);margin:0 auto;height:var(--bar-h);padding:0 1.75rem;display:flex;align-items:center;gap:1rem;}
+    .bar .logo{flex-shrink:0;line-height:0;}
+    .bar .logo img{height:42px;width:auto;}
+    .bar .brand{display:flex;flex-direction:column;text-decoration:none;color:#fff;line-height:1.15;flex-shrink:0;}
+    .bar .brand .agency{color:var(--ct-mist);font-size:.66rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+    .bar .brand .name{font-size:1.08rem;font-weight:700;}
+    nav.sections{display:flex;gap:.2rem;margin-left:auto;}
+    nav.sections a{color:#fff;text-decoration:none;font-size:.84rem;font-weight:600;padding:.35rem .65rem;border-radius:6px;opacity:.88;white-space:nowrap;}
+    nav.sections a:hover{opacity:1;background:rgba(255,255,255,.1);}
+    nav.sections a.on{opacity:1;box-shadow:inset 0 -2px 0 var(--ct-mist);border-radius:0;}
+    .bar .cta{background:var(--ct-blue-text);color:#fff;text-decoration:none;font-size:.82rem;font-weight:700;padding:.42rem .85rem;border-radius:6px;white-space:nowrap;flex-shrink:0;}
+    .bar .cta:hover{background:#1B5E86;}
+
+    /* Hero: the story map cover, full bleed */
+    .hero{position:relative;min-height:calc(100vh - var(--bar-h));min-height:calc(100svh - var(--bar-h));display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--ct-teal-deep);}
+    .hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;}
+    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,50,61,.2) 0%,rgba(3,50,61,.12) 28%,rgba(3,50,61,.6) 55%,rgba(3,50,61,.9) 100%);}
+    .hero-text{text-shadow:0 1px 12px rgba(3,50,61,.35);}
+    .hero-text{position:relative;z-index:1;max-width:var(--wrap);width:100%;margin:0 auto;padding:0 1.75rem 4.5rem;}
+    .hero .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ct-mist);}
+    .hero h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;line-height:1.02;letter-spacing:-.01em;margin:.35rem 0 .3rem;}
+    .hero .sub{font-size:clamp(1.15rem,2.4vw,1.6rem);font-weight:600;color:#fff;}
+    .hero .lede{max-width:40rem;font-size:1.05rem;margin:.9rem 0 1.6rem;color:var(--ct-blue-light);}
+    .actions{display:flex;gap:.75rem;flex-wrap:wrap;}
+    .btn{display:inline-flex;align-items:center;gap:.45rem;font:700 .95rem 'Open Sans',sans-serif;text-decoration:none;padding:.72rem 1.2rem;border-radius:8px;border:2px solid transparent;cursor:pointer;}
+    .btn.primary{background:var(--ct-blue-text);color:#fff;}
+    .btn.primary:hover{background:#1B5E86;}
+    .btn.ghost{color:#fff;border-color:rgba(255,255,255,.75);background:rgba(3,50,61,.25);}
+    .btn.ghost:hover{background:rgba(255,255,255,.14);border-color:#fff;}
+    .btn.outline{color:var(--ct-blue-text);border-color:var(--ct-blue-text);background:#fff;}
+    .btn.outline:hover{background:var(--ct-blue-light);}
+    .scroll-cue{position:absolute;z-index:1;left:50%;bottom:1.2rem;width:28px;height:28px;margin-left:-14px;border-right:2px solid rgba(255,255,255,.8);border-bottom:2px solid rgba(255,255,255,.8);transform:rotate(45deg);animation:cue 2.2s ease-in-out infinite;}
+    @keyframes cue{0%,100%{transform:translateY(0) rotate(45deg);opacity:.85;}50%{transform:translateY(6px) rotate(45deg);opacity:.4;}}
+
+    /* Shared section rhythm */
+    .band{padding:5rem 0;}
+    .band.tint{background:var(--page-bg);}
+    .kicker{font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ct-blue-text);margin-bottom:.35rem;}
+    h2{font-size:clamp(1.6rem,3.2vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:.9rem;}
+    h3{font-size:1.1rem;font-weight:700;line-height:1.3;}
+    .center{text-align:center;}
+    .lede{font-size:1.08rem;color:var(--body-text);}
+    .center.lede{max-width:46rem;margin:0 auto;}
+    .credit{font-size:.72rem;color:var(--gray-text);}
+
+    /* Sidecar: text beside a full-height image (the story map's docked panel) */
+    .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:80vh;}
+    .split-text{display:flex;flex-direction:column;justify-content:center;padding:4.5rem clamp(1.75rem,5vw,5rem);}
+    .split-text > *{max-width:34rem;}
+    .split-text p{margin:0 0 1rem;font-size:1.02rem;}
+    .split-text p.fund{font-size:.9rem;color:var(--gray-text);border-left:3px solid var(--ct-mist);padding-left:.85rem;}
+    .split-media{position:relative;min-height:340px;}
+    .split-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+    .split.reverse .split-media{order:-1;}
+    .split.reverse .split-text{background:var(--page-bg);}
+
+    /* Goals */
+    ul.goals{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2.2rem;}
+    .kicker.goals-sub{margin-top:1.8rem;}
+    .goals-sub + ul.goals{margin-top:.6rem;}
+    ul.goals li{background:#fff;border:1px solid var(--gray-border);border-radius:10px;padding:1.3rem 1.3rem 1.2rem;font-weight:700;font-size:1.02rem;line-height:1.35;display:flex;gap:.9rem;align-items:flex-start;}
+    ul.goals svg{flex-shrink:0;width:38px;height:38px;padding:7px;border-radius:9px;background:var(--ct-blue-light);stroke:var(--ct-blue-text);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+
+    /* Objectives */
+    .obj-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:3rem;align-items:start;}
+    ol.objectives{list-style:none;counter-reset:obj;}
+    ol.objectives li{counter-increment:obj;position:relative;padding:0 0 1.1rem 3.1rem;font-size:1.04rem;}
+    ol.objectives li::before{content:counter(obj);position:absolute;left:0;top:-.1rem;width:2.1rem;height:2.1rem;border-radius:50%;border:2px solid var(--ct-blue-text);color:var(--ct-blue-text);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.95rem;}
+    /* Schedule */
+    ol.timeline{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:2.4rem;position:relative;}
+    ol.timeline li{position:relative;padding:1.9rem 1.2rem 0 0;}
+    ol.timeline li::before{content:"";position:absolute;top:.55rem;left:0;right:0;height:4px;background:var(--ct-mist);}
+    ol.timeline li::after{content:"";position:absolute;top:0;left:0;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--ct-mist);}
+    ol.timeline li.done::before{background:var(--ct-green-text);}
+    ol.timeline li.done::after{border-color:var(--ct-green-text);background:var(--ct-green-text);}
+    ol.timeline li.now::before{background:linear-gradient(90deg,var(--ct-red-text) 0 45%,var(--ct-mist) 45%);}
+    ol.timeline li.now::after{border-color:var(--ct-red-text);box-shadow:0 0 0 5px rgba(186,91,83,.22);}
+    .timeline .when{display:block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-text);}
+    .timeline li.done .when{color:var(--ct-green-text);}
+    .timeline li.now .when{color:var(--ct-red-text);}
+    .timeline .what{display:block;font-size:1.05rem;font-weight:700;margin-top:.2rem;line-height:1.35;}
+    .timeline .here{display:inline-block;margin-top:.5rem;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--ct-red-text);color:#fff;padding:.12rem .5rem;border-radius:999px;}
+
+    /* Community involvement: floating panel over a full-bleed photo */
+    .involved{position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden;background:var(--ct-teal-deep);}
+    .involved > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+    .involved .wrap{position:relative;z-index:1;width:100%;}
+    .involved .panel{background:#fff;border-radius:12px;padding:2rem 2.1rem;max-width:30rem;box-shadow:0 12px 36px rgba(0,0,0,.3);}
+    .involved .panel p{margin-bottom:1rem;}
+    .involved .panel h3{font-size:1rem;margin-bottom:.4rem;}
+    .involved .panel ul{margin:0 0 1.4rem 1.2rem;}
+    .involved .panel li{margin:.2rem 0;}
+
+    /* Stay informed and footer */
+    .informed{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center;}
+    .informed p{max-width:42rem;font-size:1.04rem;}
+    .contact{background:#fff;border:1px solid var(--gray-border);border-left:5px solid var(--ct-blue-text);border-radius:8px;padding:1rem 1.3rem;font-size:.95rem;}
+    .contact b{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-text);}
+    footer.site{background:var(--ct-teal);color:var(--ct-mist);font-size:.84rem;padding:1.4rem 0;}
+    footer.site .wrap{display:flex;gap:1rem 2rem;flex-wrap:wrap;justify-content:space-between;align-items:center;}
+    footer.site a{color:#fff;font-weight:600;}
+
+    /* Pages menu in the header (same markup and styles as every content page) */
+    details.pages{position:relative;display:inline-block;flex-shrink:0;}
+    details.pages > summary{list-style:none;cursor:pointer;font:600 .78rem 'Open Sans',sans-serif;color:#fff;border:1px solid rgba(191,221,238,.55);border-radius:999px;padding:.22rem .75rem;display:flex;align-items:center;gap:.4rem;white-space:nowrap;}
+    details.pages > summary::-webkit-details-marker{display:none;}
+    details.pages > summary::after{content:"";border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #BFDDEE;}
+    details.pages[open] > summary,details.pages > summary:hover{background:rgba(255,255,255,.1);border-color:#fff;}
+    details.pages .menu{position:absolute;right:0;top:calc(100% + 9px);background:#fff;color:#044554;border:1px solid #DCE3E6;border-radius:8px;box-shadow:0 8px 24px rgba(3,50,61,.25);padding:.6rem .4rem .5rem;width:250px;z-index:1200;text-align:left;}
+    details.pages .menu .g{padding:.15rem .5rem .35rem;}
+    details.pages .menu .g + .g{border-top:1px solid #eef0f3;padding-top:.4rem;}
+    details.pages .menu b{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A6C73;margin-bottom:.1rem;}
+    details.pages .menu a{display:block;padding:.2rem .4rem;margin:0 -.4rem;border-radius:4px;color:#044554 !important;text-decoration:none;font-size:.84rem;font-weight:600;opacity:1;}
+    details.pages .menu a:hover{background:var(--ct-blue-light);color:#2273A3 !important;}
+    details.pages .menu a.on{color:#2273A3 !important;}
+    details.pages .menu a.on::after{content:" (this page)";font-weight:400;font-size:.72rem;color:#5A6C73;}
+
+    /* Narrower screens: section links drop out of the bar, sidecars stack */
+    @media (max-width:1200px){
+      nav.sections{display:none;}
+      .bar .cta{margin-left:auto;}
+    }
+    @media (max-width:860px){
+      .band{padding:3.5rem 0;}
+      .split,.obj-grid,.informed{grid-template-columns:1fr;}
+      .split{min-height:0;}
+      .split-media{min-height:0;aspect-ratio:3/2;}
+      .split.reverse .split-media{order:0;}
+      .split-text{padding:2.5rem 1.75rem;}
+      ul.goals{grid-template-columns:1fr 1fr;}
+      ol.timeline{grid-template-columns:1fr;gap:0;}
+      ol.timeline li{padding:0 0 1.6rem 2.2rem;}
+      ol.timeline li::before{top:0;bottom:0;left:7px;right:auto;width:4px;height:auto;}
+      ol.timeline li.now::before{background:linear-gradient(180deg,var(--ct-red-text) 0 45%,var(--ct-mist) 45%);}
+      .involved{min-height:0;padding:40vh 0 2rem;}
+      .involved .panel{padding:1.5rem 1.4rem;}
+    }
+    @media (max-width:560px){
+      .bar{padding:0 1rem;gap:.6rem;}
+      .bar .brand .agency{display:none;}
+      .bar .logo img{height:36px;}
+      .bar .cta{padding:.38rem .6rem;font-size:.76rem;}
+      .wrap,.hero-text{padding-left:1rem;padding-right:1rem;}
+      .split-text{padding:2.2rem 1rem;}
+      ul.goals,.docs{grid-template-columns:1fr;}
+    }
+    @media (max-width:440px){
+      .bar .brand{display:none;}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto;}
+      .scroll-cue{animation:none;}
+    }
+  
+    /* Additions for this site */
+    h2.kicker{font-weight:700;line-height:1.6;}
+    .split-text p.kicker,.split-text h2.kicker{margin-bottom:.5rem;}
+    .eyebrow,.sub,.lede{overflow-wrap:break-word;}
+    .intro{max-width:46rem;font-size:1.04rem;color:var(--body-text);}
+    ul.goals.named li{display:block;font-weight:400;font-size:.95rem;color:var(--body-text);border-top:5px solid var(--c);}
+    ul.goals.named li .top{display:flex;align-items:center;gap:1rem;margin-bottom:.6rem;}
+    ul.goals.named .top img{width:84px;height:84px;flex-shrink:0;}
+    ul.goals.named h3{color:var(--ct-teal);font-size:1.25rem;}
+    .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;}
+    /* Keeps hero text readable over any photo, including bright snow */
+    .hero-text::before{content:"";position:absolute;z-index:-1;left:50%;top:-5rem;bottom:0;width:100vw;transform:translateX(-50%);background:linear-gradient(180deg,rgba(3,50,61,0) 0,rgba(3,50,61,.8) 5rem,rgba(3,50,61,.92) 100%);}
+    .logos{display:flex;justify-content:center;align-items:center;gap:1rem 2.5rem;flex-wrap:wrap;background:#fff;border-top:1px solid var(--gray-border);padding:1.2rem 1.75rem;}
+    .logos img{height:46px;width:auto;}
+    .logos > img{height:68px;}
+    ol.timeline li.done .when{color:#4F6927;} /* darker green for 4.5:1 on the gray background */
+    .photo-credit{position:absolute;right:.7rem;bottom:.6rem;z-index:1;font-size:.72rem;line-height:1.4;color:#fff;background:rgba(3,50,61,.75);padding:.15rem .55rem;border-radius:4px;}
+    .objective-photo{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:3/2;background:var(--ct-mist);}
+    .objective-photo img{width:100%;height:100%;object-fit:cover;}
+    .timeline .more-text{display:block;font-size:.92rem;color:var(--body-text);margin-top:.35rem;}
+    ol.timeline li:last-child{padding-right:0;}
+    .docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.8rem;}
+    .doc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--gray-border);border-left:5px solid var(--ct-blue);border-radius:10px;padding:1.3rem 1.4rem;color:var(--ct-teal);text-decoration:none;}
+    a.doc:hover{border-color:var(--ct-blue-text);box-shadow:0 4px 16px rgba(4,69,84,.14);}
+    .doc .head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.8rem;margin-bottom:.4rem;}
+    .doc h3{flex:1 1 9rem;}
+    .doc p{font-size:.95rem;color:var(--body-text);}
+    .doc .chip{font-size:.7rem;font-weight:700;padding:.18rem .6rem;border-radius:999px;white-space:nowrap;background:#E3EAED;color:#4A5C63;}
+    .doc .open{margin-top:.8rem;font-size:.9rem;font-weight:700;color:var(--ct-blue-text);}
+    .doc.soon{background:transparent;border-style:dashed;border-color:#B5C3C9;border-left:5px solid #B5C3C9;}
+    .team{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+    .team p{font-size:1.04rem;}
+    .contact{margin-top:2rem;max-width:34rem;}
+    .contact a{overflow-wrap:anywhere;}
+    /* White header: the Connecting Tahoe logo has dark lettering and needs a light background */
+    header.topbar{background:#fff;color:var(--ct-teal);box-shadow:0 1px 0 var(--gray-border),0 1px 6px rgba(4,69,84,.08);}
+    .bar .logo img{height:46px;}
+    .bar .logo.agency-logo{padding-left:1rem;border-left:1px solid var(--gray-border);}
+    .bar .logo.program img{height:62px;}
+    .bar .brand{color:var(--ct-teal);}
+    .bar .brand .agency{color:var(--ct-blue-text);}
+    nav.sections a{color:var(--ct-teal);opacity:1;}
+    nav.sections a:hover{background:var(--ct-blue-light);}
+    nav.sections a.on{box-shadow:inset 0 -3px 0 var(--ct-blue);}
+    details.pages > summary{color:var(--ct-teal);border-color:var(--ct-blue-text);padding:.45rem 1rem;font-size:.85rem;}
+    details.pages > summary::after{border-top-color:var(--ct-teal);}
+    details.pages[open] > summary,details.pages > summary:hover{background:var(--ct-blue-light);border-color:var(--ct-teal);}
+    details.pages .menu a{padding:.5rem .4rem;}
+    :focus-visible{outline:3px solid var(--ct-gold);outline-offset:2px;box-shadow:0 0 0 2px var(--ct-teal);}
+    details.pages{display:none;}
+    @media (max-width:1200px){ details.pages{display:inline-block;margin-left:auto;} }
+    @media (max-width:560px){ details.pages{position:static;} details.pages .menu{top:calc(100% - 6px);right:1rem;} }
+    @media (max-width:860px){ .docs,.team{grid-template-columns:minmax(0,1fr);} .team{gap:2rem;} }
+  </style>
+</head>
+<body data-brand="connecting-tahoe">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="bar">
+      <a class="logo program" href="#top"><img src="assets/img/connecting-tahoe-logo.png" alt="Connecting Tahoe" /></a>
+      <a class="brand" href="#top"><span class="agency">Connecting Tahoe</span><span class="name">TSMO Plan</span></a>
+      <nav class="sections" aria-label="Sections"><a href="#overview">Overview</a><a href="#documents">Documents</a><a href="#goals">Goals</a><a href="#schedule">Schedule</a><a href="#involved">Get involved</a></nav>
+      <details class="pages" id="pages"><summary>Menu</summary><nav class="menu" aria-label="Sections menu"><div class="g"><a href="#overview">Overview</a><a href="#documents">Documents</a><a href="#goals">Goals</a><a href="#schedule">Schedule</a><a href="#involved">Get involved</a></div></nav></details>
+      <a class="logo agency-logo" data-link="trpa" target="_blank" rel="noopener"><img src="assets/img/trpa-logo.png" alt="Tahoe Regional Planning Agency" /></a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <section class="hero" id="top">
+      <img data-img="hero" alt="" fetchpriority="high" />
+      <div class="hero-text">
+        <p class="eyebrow">Lake Tahoe Basin</p>
+        <h1>Connecting Tahoe</h1>
+        <p class="sub">Transportation Systems Management and Operations Plan</p>
+        <p class="lede">A transportation system for every day and every season.</p>
+        <div class="actions">
+          <a class="btn primary" href="#overview">Read the overview</a>
+          <a class="btn ghost" href="#documents">See plan documents</a>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#overview" aria-label="Scroll to the overview"></a>
+    </section>
+
+    <section class="split" id="overview">
+      <div class="split-text">
+        <h2 class="kicker">Project overview</h2>
+        <p>Transportation Systems Management and Operations (TSMO) means actively managing the roads, transit, and technology already in place so they work better.</p>
+        <p>The Connecting Tahoe TSMO Plan is a regional planning effort to guide transportation agencies in working together to reduce delays and improve the predictability and safety of travel in the Tahoe Basin during everyday conditions and emergency situations.</p>
+        <p>Led by the Tahoe Regional Planning Agency (TRPA) in coordination with Tahoe's network of transportation management and operations entities, the TSMO Plan will improve how the Lake Tahoe transportation system functions through improved coordination, real-time information, and innovative technology. The result will be a safer, more reliable, and more efficient basin-wide transportation system for residents, workers, and visitors.</p>
+      </div>
+      <figure class="split-media"><img data-img="overview" alt="" loading="lazy" /></figure>
+    </section>
+
+    <section class="split reverse" id="why" data-nav="overview">
+      <figure class="split-media"><img data-img="why" alt="" loading="lazy" /></figure>
+      <div class="split-text">
+        <h2 class="kicker">Why it matters</h2>
+        <p>The Tahoe Basin faces unique transportation challenges, including heavy seasonal visitor travel demand, winter weather and road closures, wildfire and emergency response needs, limited road capacity, and multiple agencies and jurisdictions.</p>
+        <p>Constrained by Tahoe's unique natural landscape, the plan focuses improvements on the transportation system already in place, rather than expanded infrastructure. By helping agencies work together and use data-driven tools, the plan will reduce delays, improve traffic flow, support strengthened emergency response, and make travel more predictable throughout the Tahoe Basin.</p>
+      </div>
+    </section>
+
+    <section class="band" id="documents">
+      <div class="wrap">
+        <h2>Plan documents</h2>
+        <p class="intro">The Transportation Systems Management and Operations Plan will include:</p>
+        <div class="docs" id="docs"></div>
+      </div>
+    </section>
+
+    <!-- Interactive web map: on hold (Dec. 2026). Add it here as its own section. -->
+
+    <!-- TSMO strategies: add a section here when the Framework is complete (expected Jan. 2027). -->
+
+    <section class="band tint" id="goals">
+      <div class="wrap">
+        <h2>Goals</h2>
+        <p class="intro">The project goals align with the goals of TRPA's <a data-link="rtp" target="_blank" rel="noopener">Connections 2050 Regional Transportation Plan</a>.</p>
+        <!-- Icons are decorative: the heading beside each one names the goal, so alt is empty. -->
+        <ul class="goals named" role="list">
+          <li style="--c:var(--ct-red);"><div class="top"><img src="assets/img/goals/safety.png" alt="" width="84" height="84" loading="lazy" /><h3>Safety</h3></div>Increase safety and security for all users of Tahoe's transportation system.</li>
+          <li style="--c:var(--ct-sage);"><div class="top"><img src="assets/img/goals/mobility.png" alt="" width="84" height="84" loading="lazy" /><h3>Mobility</h3></div>Enhance and sustain the connectivity and accessibility of the Tahoe transportation system, across and between modes, communities, and neighboring regions, for people and goods.</li>
+          <li style="--c:var(--ct-green)"><div class="top"><img src="assets/img/goals/environment.png" alt="" width="84" height="84" loading="lazy" /><h3>Environment</h3></div>Protect and enhance the environment, promote energy conservation, and reduce greenhouse gas emissions.</li>
+          <li style="--c:var(--ct-teal);"><div class="top"><img src="assets/img/goals/prosperity.png" alt="" width="84" height="84" loading="lazy" /><h3>Prosperity</h3></div>Foster economic well-being, sustainability, and community vitality by optimizing the movement of goods and people and advancing equitable transportation solutions in centers and throughout the region.</li>
+          <li style="--c:var(--ct-blue);"><div class="top"><img src="assets/img/goals/resilience.png" alt="" width="84" height="84" loading="lazy" /><h3>Resilience</h3></div>Provide for the preservation and sustainability of the existing transportation system by actively identifying and pursuing new transportation funding and by performing maintenance activities that support climate resiliency, water quality, and safety.</li>
+          <li style="--c:var(--ct-gold)"><div class="top"><img src="assets/img/goals/performance.png" alt="" width="84" height="84" loading="lazy" /><h3>Performance</h3></div>Provide a dynamic, reliable, and efficient transportation network through coordinated operations, system management, technology, and monitoring.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="objectives" data-nav="goals">
+      <div class="wrap obj-grid">
+        <div>
+          <h2>Key objectives</h2>
+          <ol class="objectives" role="list">
+            <li>Optimize the existing transportation system</li>
+          <li>Improve coordination across agencies</li>
+          <li>Deliver an implementation-ready plan</li>
+          <li>Enhance real-time response, safety, and reliability</li>
+          <li>Strengthen future funding opportunities</li>
+          </ol>
+        </div>
+        <figure class="objective-photo"><img data-img="objectives" alt="" loading="lazy" /></figure>
+      </div>
+    </section>
+
+    <section class="band tint" id="schedule">
+      <div class="wrap">
+        <h2>Schedule</h2>
+        <ol class="timeline" id="timeline" role="list"></ol>
+      </div>
+    </section>
+
+    <section class="involved" id="involved">
+      <img data-img="involved" alt="" loading="lazy" />
+      <div class="wrap">
+        <div class="panel">
+          <h2 class="kicker">Community involvement</h2>
+          <p>Community and stakeholder input will play an important role in shaping the plan.</p>
+          <h3>Future opportunities to participate include:</h3>
+          <ul>
+            <li>Agency workshops</li>
+            <li>Community workshops</li>
+            <li>Online project updates</li>
+            <li>Public review and opportunity to comment on draft recommendations</li>
+          </ul>
+          <a class="btn primary" data-link="enews" target="_blank" rel="noopener">Sign up for TRPA E-News</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band tint" id="team">
+      <div class="wrap team">
+        <div>
+          <h2>Project team</h2>
+          <p>The TSMO Plan is led by TRPA in partnership with consultants including Parametrix, Citizen Engineers, and MJT Consulting. Together, this group brings experience in regional transportation operations, Intelligent Transportation Systems (ITS), stakeholder engagement, and multi-jurisdictional coordination.</p>
+        </div>
+        <div>
+          <h2>Stay informed</h2>
+          <p>Project updates, meeting materials, and opportunities to provide feedback will be posted on this webpage throughout the planning process.</p>
+          <div class="contact" id="contact"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="logos">
+      <a data-link="trpa" target="_blank" rel="noopener"><img src="assets/img/trpa-logo.png" alt="Tahoe Regional Planning Agency" loading="lazy" /></a>
+      <img src="assets/img/connecting-tahoe-logo.png" alt="Connecting Tahoe" loading="lazy" />
+    </div>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>Connecting Tahoe: Transportation Systems Management and Operations Plan</span>
+      <span><a data-link="trpa" target="_blank" rel="noopener">trpa.gov</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const CFG = window.SITE_CONFIG;
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+
+    // Links and images from config
+    document.querySelectorAll("[data-link]").forEach(a => { a.href = CFG.links[a.dataset.link]; });
+    document.querySelectorAll("[data-img]").forEach(i => { const c = CFG.images[i.dataset.img]; i.alt = c.alt; i.src = c.src; if (c.credit) i.parentElement.append(el("span", "photo-credit", "Photo: " + c.credit)); });
+
+    // Documents: a link card when url is set, a status card when it is empty
+    CFG.documents.forEach(d => {
+      const card = el(d.url ? "a" : "div", d.url ? "doc" : "doc soon"), head = el("div", "head");
+      head.append(el("h3", "", d.title));
+      if (!d.url) head.append(el("span", "chip", d.status));
+      card.append(head, el("p", "", d.text));
+      if (d.url) { card.href = d.url; card.target = "_blank"; card.rel = "noopener"; card.append(el("span", "open", "Open the document")); }
+      document.getElementById("docs").append(card);
+    });
+
+    // Schedule: mark finished phases and the current one from today's date
+    (function(){
+      const now = new Date(), ym = now.getFullYear() * 12 + now.getMonth();
+      const toYm = s => { const [y, m] = s.split("-").map(Number); return y * 12 + (m - 1); };
+      CFG.schedule.forEach(p => {
+        const li = el("li");
+        li.append(el("span", "when", p.when), el("span", "what", p.title));
+        if (p.text) li.append(el("span", "more-text", p.text));
+        if (ym > toYm(p.to)) { li.classList.add("done"); li.append(el("span", "sr-only", "Complete")); }
+        else if (ym >= toYm(p.from)) { li.classList.add("now"); li.setAttribute("aria-current", "step"); li.append(el("span", "here", "We are here")); }
+        document.getElementById("timeline").append(li);
+      });
+    })();
+
+    // Contact card
+    (function(){
+      const c = CFG.contact, box = document.getElementById("contact");
+      const mail = el("a", "", c.email); mail.href = "mailto:" + c.email;
+      const site = el("a", "", "trpa.gov/contact"); site.href = CFG.links.trpaContact; site.target = "_blank"; site.rel = "noopener";
+      box.append(el("b", "", "Contact"), `${c.name}, ${c.title}`, el("br"), c.agency, el("br"), mail, el("br"), site);
+    })();
+
+    // Tell screen reader users which links open a new tab
+    document.querySelectorAll('a[target="_blank"]').forEach(a => a.append(el("span", "sr-only", " (opens in a new tab)")));
+
+    // Section links: underline the section in view
+    (function(){
+      const links = [...document.querySelectorAll("nav.sections a")];
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const id = e.target.dataset.nav || e.target.id;
+        links.forEach(a => a.classList.toggle("on", a.hash === "#" + id));
+      }), { rootMargin: "-50% 0px -50% 0px" });
+      document.querySelectorAll("main section[id]").forEach(s => io.observe(s));
+    })();
+
+    // Menu on narrow screens: close on a link, an outside click, or Escape
+    (function(){
+      const p = document.getElementById("pages");
+      document.addEventListener("click", e => { if (p.open && (!p.contains(e.target) || e.target.closest(".menu a"))) p.open = false; });
+      document.addEventListener("keydown", e => { if (e.key !== "Escape" || !p.open) return; const inside = p.contains(document.activeElement); p.open = false; if (inside) p.querySelector("summary").focus(); });
+    })();
+  </script>
+</body>
+</html>
